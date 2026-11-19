@@ -1,13 +1,13 @@
-#include <stdio.h>
+#include <stdio.h> // inclusion de la bibliothèque standard
 
-void proc(void);
+void proc(void); // déclaration de la fonction
 
 int main() 
 {
     puts("Premier appel");
-    procedure();
+    procedure(); // appel de la fonction
     puts("Deuxième appel");
-    procedure();   
+    procedure();   // appel de la fonction
     return(0); // fin du programme
 }
 
