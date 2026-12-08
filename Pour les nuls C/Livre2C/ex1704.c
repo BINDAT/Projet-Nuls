@@ -1,20 +1,20 @@
-#include <stdio.h>
+#include <stdio.h> // pour printf, fgets, putchar
 
 int main()
 {
-    char input[64];
-    int ch;
-    int x = 0;
+    char input[64]; // pour stocker la chaîne de caractères saisie par l'utilisateur
+    int ch; // pour stocker le caractère converti en minuscule
+    int x = 0; // pour l'index de la chaîne de caractères
 
-    printf("Saisissez en MAJUSCULES : ");
-    fgets(input,63, stdin);
-    while(input[x] != '\n')
+    printf("Saisissez en MAJUSCULES : "); // pour demander à l'utilisateur de saisir une chaîne de caractères en majuscules
+    fgets(input,63, stdin); // pour lire la chaîne de caractères saisie par l'utilisateur
+    while(input[x] != '\n') // pour parcourir la chaîne de caractères jusqu'au retour à la ligne
     {
-        ch = input[x] | 32;
-        putchar(ch);
-        x++;
+        ch = input[x] | 32; // pour convertir le caractère en minuscule
+        putchar(ch); // pour afficher le caractère en minuscule
+        x++; // pour passer au caractère suivant
     }
-    putchar('\n');
+    putchar('\n'); // pour le retour à la ligne
 
-    return(0);
+    return(0); // pour indiquer que tout s'est bien passé
 }
