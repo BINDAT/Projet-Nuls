@@ -10,8 +10,8 @@ int main()
     fgets(input,447, stdin); // pour lire la chaîne de caractères saisie par l'utilisateur
     while(input[x] != '\n') // pour parcourir la chaîne de caractères jusqu'au retour à la ligne
     {
-        ch = input[x] & 223; // pour convertir les caractères majuscules en minuscules en utilisant un masque binaire
-        putchar(ch); // pour afficher le caractère en minuscule
+        ch = input[x] & 223; // pour convertir les caractères minuscules en majuscules en utilisant un masque binaire
+        putchar(ch); // pour afficher le caractère en majuscule
         x++; // pour passer au caractère suivant
     }
     putchar('\n'); // pour le retour à la ligne
