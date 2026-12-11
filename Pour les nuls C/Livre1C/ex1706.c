@@ -1,21 +1,21 @@
-#include <stdio.h>
+#include <stdio.h> // pour printf, fgets, putchar
 
 int main()
 {
-    char input[448];
-    int ch;
-    int x = 0;
+    char input[448]; // pour stocker la chaîne de caractères saisie par l'utilisateur
+    int ch; // pour stocker le caractère converti en minuscule
+    int x = 0; // pour l'index de la chaîne de caractères
 
     printf("Saisissez du texte : ");
-    fgets(input,447, stdin);
+    fgets(input,447, stdin); // pour lire la chaîne de caractères saisie par l'utilisateur
 
     while (input[x] != '\n')
     {
-        ch = input[x] & 223;
-        putchar(ch);
-        x++;
+        ch = input[x] & 223; // pour convertir les caractères majuscules en minuscules en utilisant un masque binaire
+        putchar(ch); // pour afficher le caractère en minuscule
+        x++; // pour passer au caractère suivant
     }
-    putchar('\n');
+    putchar('\n'); // pour le retour à la ligne
 
     return(0);
 }
