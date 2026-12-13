@@ -12,7 +12,7 @@ int main()
     if (input[x] >= 'a' && input[x] <= 'z')
     {
         x=0;
-        while (input[x] != '\0')
+        while (input[x] != '\0' && input[x] != '\n')
         {
             ch = input[x];
             if (input[x] >= 'a' && input[x] <= 'z')
@@ -26,69 +26,36 @@ int main()
             }
             else
             {
-                putchar(input[x]);
+                ;
             }
             x++;
         }
-        
-    }
-    //else if (input[x] >= 'A' && input[x] <= 'Z')
-    //{
-        
-    //}
-    //else
-    //{
-        /* code */
-    //}
     
-}
-/*  while(input[x] != '\n')
+    }
+    else if (input[x] >= 'A' && input[x] <= 'Z')
     {
-        if(input[x] >= 'a' && input[x] <= 'z')
-        {      
-            x=0;     
-            printf("Vous avez commencer par une miniscule : ");
-            while(input[x] != '\n' && input[x] != '\0')
-            {
-                ch = input[x] & 223;
-                putchar(ch);
-                x++;
-                if(input[x] >= 'A' && input[x] <= 'Z')
-                {
-                    ch = input[x] | 32;
-                    putchar(ch);
-                    x++;
-                }
-                else
-                {
-                    x++;
-                }
-            }
-        }
-        else if(input[x] >= 'A' && input[x] <='Z')
+        x=0;
+        while (input[x] != '\0' && input[x] != '\n')
         {
-            x=0;
-            printf("Vous avez commencer par une majuscule : ");
-            while (input[x] != '\n' && input[x] != '\0')
+            ch = input[x];
+            if (input[x] >= 'A' && input[x] <= 'Z')
             {
-                ch = input[x] | 32;
-                putchar(ch);
-                if (input[x] >= 'a' && input[x] <= 'z')
-                {
-                    ch = input[x] & 223;
-                    putchar(ch);
-                    x++;
-                }
-                else
-                {
-                    x++;
-                }
+                input[x] = input[x] | 32;
+                putchar(input[x]);
             }
-        }
-        else
-        {
-            printf("Vous avez commencez par un caractère non pris en charge\nLa prise en charge est refusée.");
+            else if (input[x] >= 'a' && input[x] <= 'z')
+            {
+                putchar(input[x]);
+            }
+            else
+            {
+                ;
+            }
+            x++;
         }
     }
+    else
+    {
+        printf("Vous avez commencez par un caractère non pris en charge\nLa prise en charge est refusée.");
+    }
 }
-*/
