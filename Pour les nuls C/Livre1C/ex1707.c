@@ -1,38 +1,82 @@
-#include <stdio.h>
+#include <stdio.h> // pour printf, fgets, putchar
 
-int main()//fonction principale
+int main()
 {
-    char input[448];//création de input en chaîne de caractères limite de 448
-    int ch;//création de ch
-    int x = 0;// création de x en valeur 0
+    char input[448]; // pour stocker la chaîne de caractères saisie par l'utilisateur
+    int ch; // pour stocker le caractère converti en minuscule
+    int x = 0; // pour l'index de la chaîne de caractères
+    printf("Saisissez du texte\nles nombres et caractères spéciaux et ponctuation ne sont pas pris en compte : "); // pour demander à l'utilisateur de saisir une chaîne de caractères en majuscules
+    fgets(input,447, stdin); // pour lire la chaîne de caractères saisie par l'utilisateur
+    printf("\nVous avez saisi : %s\n", input); // pour afficher la chaîne de caractères saisie par l'utilisateur
 
-    printf("Saisissez du texte : ");
-    fgets(input,447, stdin);//prend et enregistre dans input avec limite de 447 avec stdin
+    if (input[x] >= 'a' && input[x] <= 'z')
+    {
+        x=0;
+        while (input[x] != '\0' && input[x] != '\n')
+        {
+            ch = input[x];
+            if (input[x] >= 'a' && input[x] <= 'z')
+            {
+                input[x] = input[x] & 223;
+                putchar(input[x]);
+            }
+            else if (input[x] >= 'A' && input[x] <= 'Z')
+            {;
+                putchar(input[x]);
+            }
+            else
+            {
+                putchar(input[x]);
+            }
+            x++;
+        }
     
-    if (input[x] >='a' && input[x] <= 'z')//convertie normalement une chaîne de caractères en minuscule en majuscule
-    {
-        while (input[x] != '\n' && input[x] !='\0')//répète en boucle pour terminer la conversion de chaque caractères le !='\n' sert pour déterminé autre qu'une lettre et !='\0' sert à déterminer autre qu'un nombre
-        {
-            ch = input[x] & 223; //ch reçois ici toutes les valeurs de input 
-            putchar(ch);//ici affichage de tout les caractères convertis
-            x++;//incrémente la boucle
-        }
-        putchar('\n');//nouvelle ligne
     }
-    else if(input[x] >='A' && input[x] <='Z')//Quand ils y a déjà un ou plusieurs caractères en majuscule
-        {
-        printf("Lettre en majuscule trouver avant modification : ");    
-        while (input[x] != '\n' && input[x] !='\0')//répète en boucle pour terminer la conversion de chaque caractères
-        {
-            ch = input[x] & 223;//ch reçois ici toutes les valeurs de input 
-            putchar(ch);//ici affichage de tout les caractères convertis
-            x++;//incrémente la boucle
-        }
-            putchar('\n');//nouvelle ligne
-        }       
-    else //autre cas ici
+    else if (input[x] >= 'A' && input[x] <= 'Z')
     {
-        printf("Impossible d'afficher autre chose que des lettres");
+        x=0;
+        while (input[x] != '\0' && input[x] != '\n')
+        {
+            ch = input[x];
+            if (input[x] >= 'A' && input[x] <= 'Z')
+            {
+                input[x] = input[x] | 32;
+                putchar(input[x]);
+            }
+            else if (input[x] >= 'a' && input[x] <= 'z')
+            {
+                putchar(input[x]);
+            }
+            else
+            {
+                putchar(input[x]);
+            }
+            x++;
+        }
+    }
+    else
+    {
+        x=0;
+        while(input[x] != '\n' && input[x] != '\0')
+        {
+            ch = input[x];
+            if (input[x] >= 'a' && input[x] <= 'z')
+            {
+                input[x] = input[x] & 223;
+                putchar(input[x]);
+            }
+            else if (input[x] >= 'A' && input[x] <= 'Z')
+            {
+                input[x] = input[x] | 32;
+                putchar(input[x]);           
+            }
+            else
+            {
+                putchar(input[x]);
+            }
+            x++;
+        }
+        putchar('\n');
     }
     return(0);
 }
