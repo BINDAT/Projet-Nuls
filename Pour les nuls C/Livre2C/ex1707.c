@@ -57,19 +57,18 @@ int main()
     else
     {
         x=0;
-        while(input[x] == '\n' || input[x] == '\0')
+        while(input[x] != '\n' && input[x] != '\0')
         {
             ch = input[x];
-            putchar(input[x]);
             if (input[x] >= 'a' && input[x] <= 'z')
             {
-                input[x] = input[x] | 223;
+                input[x] = input[x] & 223;
                 putchar(input[x]);
             }
             else if (input[x] >= 'A' && input[x] <= 'Z')
             {
                 input[x] = input[x] | 32;
-                putchar(input[x]);               
+                putchar(input[x]);           
             }
             else
             {
